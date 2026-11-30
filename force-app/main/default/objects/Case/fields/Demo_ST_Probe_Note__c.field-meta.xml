@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Demo_ST_Probe_Note__c</fullName>
+    <description
+  >Stores a free-text note to prove the end-to-end System Testing delivery flow.</description>
+    <externalId>false</externalId>
+    <inlineHelpText
+  >Free-text note used to prove the System Testing flow.</inlineHelpText>
+    <label>Demo ST Probe Note</label>
+    <length>80</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
