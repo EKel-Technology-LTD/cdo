@@ -20,4 +20,9 @@
         <field>Case.Demo_Response_Stage__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Case.Demo_ST_Probe_Note__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
 </PermissionSet>
