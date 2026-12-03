@@ -1,0 +1,36 @@
+PR: https://github.com/EKel-Technology-LTD/cdo/pull/58
+Starting imported PR source: 12f9835679e45b024a6cb5fffcf1ec14c6ebc93d
+get_pr_feedback headSha was null; sourceSha is the host-confirmed snapshot.
+Feedback snapshot: b23dd026d2dcea99b44759510ef4f0ace2e1107b4b57b041ea949c1281e7383f
+Scope: restore UAT read-only existing-key gate using current QA implementation.
+Only environment/class names differ from QA. deploymentEffect explicitly none.
+No Salesforce metadata, common actions, QA actions or permission grants changed.
+Required deployment_safety and deployment_and_metadata findings: restored the
+common metadataBoundary after prerequisite fields and before the Active Flow
+and System_Fields_Protected rule. UAT activation remains disabled.
+Required boundary_and_null finding: restored null rep/year/quarter rejection,
+canonical-key equality assertion and unique case-insensitive field assertion.
+Verification: npm run test:migration: 82 tests passed; npm run test:uat-gate:
+6 source-contract tests passed. Commands used npm --logs-dir
+/run/orchard-sf-home/npm-logs. New suite is in the standard npm test chain.
+The existing command-string regression was updated to include the new suite;
+no original test lane was removed. Full LWC suite was not run (no LWC changes).
+Units: year scale remains zero; key formatting and ALL fallback match QA.
+Visibility: without sharing/system-mode read scans across owners; no DML,
+record logging, grants, or schedule changes. This is a deployment-only gate.
+Bulk: existing 1000-row keyset pages retained; no query per row, no DML.
+Paging does not reset transaction limits: governor failure blocks deployment,
+not a partial successful audit. Large UAT datasets need separate remediation.
+Offline evidence is not an Apex compile, runtime test, org read or deployment
+receipt. This run offers no prepare_build_environment, read_build_org or
+Salesforce deployment/test capability. Orchard must validate and run the gate
+in the authorized target before release. No UAT risk waiver is claimed.
+No ApexClass/ApexTrigger or metadata XML changed. No component dependency edit.
+Source API remains 67.0 (Summer '26); Winter '27 guidance read, actual target
+release not observable. No newer API behavior introduced.
+Skills: salesforce-delivery SHA256 e4436ff2eb720fbd8a8bf1c5271680870784c0389f068018061a05b5c4e04c35;
+orchard-solution-audit commit accd775bd219460e8b29ea96a9e319d0e7e03d49.
+Required platform-metadata-api-context-get IS available in this run and read
+fully: page p_f1fbacb33bba261bab820a1b, library revision
+01fe4467aa8f60f1c5b10aa1b68790dcffff67ef, pinned upstream
+4bbae5c421e51b40e4169afa72c4496372a602a7.
