@@ -19,7 +19,7 @@
                 <field>OwnershipStartDateTime</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Required</behavior>
+                <behavior>Readonly</behavior>
                 <field>ValuationAmount</field>
             </layoutItems>
             <layoutItems>
