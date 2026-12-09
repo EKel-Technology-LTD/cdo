@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Grants sales users read and edit access to Account Customer Tier.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Demo Sales Account Editor</label>
+</PermissionSet>
