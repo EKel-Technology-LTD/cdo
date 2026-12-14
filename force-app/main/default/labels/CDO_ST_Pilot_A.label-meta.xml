@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CDO_ST_Pilot_A</fullName>
+    <language>en_US</language>
+    <protected>false</protected>
+    <shortDescription>CDO_ST_Pilot_A</shortDescription>
+    <value>Alpha</value>
+</CustomLabel>
