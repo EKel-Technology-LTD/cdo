@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <assignments>
+        <name>Set_Hot</name>
+        <label>Set Rating to Hot</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Rating</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Hot</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Warm</name>
+        <label>Set Rating to Warm</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Rating</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Warm</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Cold</name>
+        <label>Set Rating to Cold</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Rating</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Cold</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <customErrors>
+        <description>Block the save rather than assign a rating from unreliable revenue.</description>
+        <name>Currency_Error</name>
+        <label>Missing or invalid exchange rate</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>Cannot rate this lead. Select a lead currency with a valid exchange rate or ask your administrator to check the rate.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Determine_Rating</name>
+        <label>Determine Rating from company size</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_Cold</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Cold</defaultConnectorLabel>
+        <rules>
+            <name>InvalidRate_Outcome</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>InvalidRate</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Currency_Error</targetReference>
+            </connector>
+            <label>Invalid exchange rate</label>
+        </rules>
+        <rules>
+            <name>IsHot_Outcome</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsHot</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Hot</targetReference>
+            </connector>
+            <label>Hot</label>
+        </rules>
+        <rules>
+            <name>IsWarm_Outcome</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsWarm</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Warm</targetReference>
+            </connector>
+            <label>Warm</label>
+        </rules>
+    </decisions>
+    <description>Recalculate only on creation or size changes. Compare revenue in lead currency by converting the corporate thresholds at the current rate. Hot takes precedence over Warm.</description>
+    <formulas>
+        <description>Only leads with revenue need a currency and a positive exchange rate.</description>
+        <name>InvalidRate</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(NOT(ISBLANK({!$Record.AnnualRevenue})), OR(ISBLANK(TEXT({!$Record.CurrencyIsoCode})), BLANKVALUE(CURRENCYRATE(TEXT({!$Record.CurrencyIsoCode})), 0) &lt;= 0))</expression>
+    </formulas>
+    <formulas>
+        <description>Check for 500 employees or 50 million in corporate currency before testing Warm.</description>
+        <name>IsHot</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+    AND(NOT(ISBLANK({!$Record.AnnualRevenue})), {!$Record.AnnualRevenue} &gt;= 50000000 * CURRENCYRATE(TEXT({!$Record.CurrencyIsoCode}))),
+    AND(NOT(ISBLANK({!$Record.NumberOfEmployees})), {!$Record.NumberOfEmployees} &gt;= 500)
+)</expression>
+    </formulas>
+    <formulas>
+        <description>For leads below Hot, check for 100 employees or 10 million in corporate currency.</description>
+        <name>IsWarm</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+    AND(NOT(ISBLANK({!$Record.AnnualRevenue})), {!$Record.AnnualRevenue} &gt;= 10000000 * CURRENCYRATE(TEXT({!$Record.CurrencyIsoCode}))),
+    AND(NOT(ISBLANK({!$Record.NumberOfEmployees})), {!$Record.NumberOfEmployees} &gt;= 100)
+)</expression>
+    </formulas>
+    <interviewLabel>Lead: Set Rating from Size {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead: Set Rating from Size</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Determine_Rating</targetReference>
+        </connector>
+        <filterFormula>AND(NOT({!$Record.IsConverted}), OR(ISNEW(), ISCHANGED({!$Record.AnnualRevenue}), ISCHANGED({!$Record.NumberOfEmployees})))</filterFormula>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>
