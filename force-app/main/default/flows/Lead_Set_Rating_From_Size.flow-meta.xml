@@ -41,6 +41,7 @@
         </assignmentItems>
     </assignments>
     <customErrors>
+        <description>Block the save rather than assign a rating from unreliable revenue.</description>
         <name>Currency_Error</name>
         <label>Missing or invalid exchange rate</label>
         <locationX>0</locationX>
@@ -107,11 +108,13 @@
     </decisions>
     <description>Recalculate only on creation or size changes. Compare revenue in lead currency by converting the corporate thresholds at the current rate. Hot takes precedence over Warm.</description>
     <formulas>
+        <description>Only leads with revenue need a currency and a positive exchange rate.</description>
         <name>InvalidRate</name>
         <dataType>Boolean</dataType>
         <expression>AND(NOT(ISBLANK({!$Record.AnnualRevenue})), OR(ISBLANK(TEXT({!$Record.CurrencyIsoCode})), BLANKVALUE(CURRENCYRATE(TEXT({!$Record.CurrencyIsoCode})), 0) &lt;= 0))</expression>
     </formulas>
     <formulas>
+        <description>Check for 500 employees or 50 million in corporate currency before testing Warm.</description>
         <name>IsHot</name>
         <dataType>Boolean</dataType>
         <expression>OR(
@@ -120,6 +123,7 @@
 )</expression>
     </formulas>
     <formulas>
+        <description>For leads below Hot, check for 100 employees or 10 million in corporate currency.</description>
         <name>IsWarm</name>
         <dataType>Boolean</dataType>
         <expression>OR(
