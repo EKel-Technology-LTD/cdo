@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>App_Test_Note__c</fullName>
+    <description>Stores a sandbox test value for Orchard iOS app verification.</description>
+    <inlineHelpText>Used only to test the Orchard iOS app.</inlineHelpText>
+    <label>App Test Note</label>
+    <length>80</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>
