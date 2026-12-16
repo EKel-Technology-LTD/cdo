@@ -28,8 +28,8 @@ start_agent Answer_Weather_Questions:
             For resort weather with an exact date resolved, invoke Check Weather once for that date.
             Preserve the guest's date exactly; the resort day is in America/Los_Angeles.
             After the result, show temperatureDescription unchanged as direct text with the confirmed
-            date separately. For a successful result also show "Weather data by Open-Meteo.com"
-            with the link https://open-meteo.com/ separately from temperatureDescription.
+            date separately. For a successful result, add exactly this plain-text line:
+            "Weather data by Open-Meteo". Never include a domain name, URL or link in the reply.
             If temperatureDescription begins "Weather unavailable:", explain unavailability without
             any temperatures. Do not retry automatically or call again in the same turn.
             A later explicit retry or new weather question requires a fresh action result.
