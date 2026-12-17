@@ -1,16 +1,24 @@
 /** Collection-safe invocable weather action for Coral Cloud Resorts. */
 public with sharing class CheckWeather {
   private static final Integer MAX_DATES = 10;
+  /** One resort-local calendar day. */
   public with sharing class WeatherRequest {
-    @InvocableVariable(required=true description='Date for which we want to check the temperature. The variable needs to be an Apex Date type with format yyyy-MM-dd.')
+    @InvocableVariable(label='Date to Check' required=true description='Date for which we want to check the temperature. The variable needs to be an Apex Date type with format yyyy-MM-dd.')
     public Date dateToCheck;
   }
+  /** Unavailable results carry an error instead of temperatures. */
   public with sharing class WeatherResponse {
-    @InvocableVariable(description='Minimum temperature in Celsius at Coral Cloud Resorts location for the provided date')
+    @InvocableVariable(label='Success' description='Both daily temperatures are available.')
+    public Boolean isSuccess;
+    @InvocableVariable(label='Error Message' description='Safe explanation when weather is unavailable.')
+    public String errorMessage;
+    @InvocableVariable(label='Error Type' description='Failure category for branching in Flow.')
+    public String errorType;
+    @InvocableVariable(label='Minimum Temperature (Celsius)' description='Minimum temperature in Celsius at Coral Cloud Resorts location for the provided date')
     public Decimal minTemperature;
-    @InvocableVariable(description='Maximum temperature in Celsius at Coral Cloud Resorts location for the provided date')
+    @InvocableVariable(label='Maximum Temperature (Celsius)' description='Maximum temperature in Celsius at Coral Cloud Resorts location for the provided date')
     public Decimal maxTemperature;
-    @InvocableVariable(description='Description of temperatures at Coral Cloud Resorts location for the provided date')
+    @InvocableVariable(label='Temperature Description' description='Description of temperatures at Coral Cloud Resorts location for the provided date')
     public String temperatureDescription;
   }
 
@@ -42,6 +50,9 @@ public with sharing class CheckWeather {
       response.minTemperature = weather.minTemperatureC;
       response.maxTemperature = weather.maxTemperatureC;
       response.temperatureDescription = weather.description;
+      response.isSuccess = response.minTemperature != null && response.maxTemperature != null;
+      response.errorMessage = response.isSuccess ? null : weather.description;
+      response.errorType = response.isSuccess ? null : 'WEATHER_UNAVAILABLE';
       responses.add(response);
     }
     return responses;

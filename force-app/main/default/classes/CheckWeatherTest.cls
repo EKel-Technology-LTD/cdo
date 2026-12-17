@@ -45,6 +45,9 @@ private with sharing class CheckWeatherTest {
     Test.setMock(HttpCalloutMock.class, new ForecastMock(mode));
   }
   private static void unavailable(CheckWeather.WeatherResponse response) {
+    Assert.isFalse(response.isSuccess, 'Unavailable weather must not signal success');
+    Assert.areEqual('WEATHER_UNAVAILABLE', response.errorType, 'Stable failure category');
+    Assert.areEqual(response.temperatureDescription, response.errorMessage, 'Return only the safe explanation');
     Assert.isNull(response.minTemperature, 'No fabricated minimum');
     Assert.isNull(response.maxTemperature, 'No fabricated maximum');
     Assert.isTrue(response.temperatureDescription.startsWith('Weather unavailable:'), 'Explicit safe error');
@@ -63,6 +66,9 @@ private with sharing class CheckWeatherTest {
     Test.startTest();
     CheckWeather.WeatherResponse result = CheckWeather.getWeather(new List<CheckWeather.WeatherRequest>{input(FORECAST_DATE)})[0];
     Test.stopTest();
+    Assert.isTrue(result.isSuccess, 'Complete forecast');
+    Assert.isNull(result.errorMessage, 'No error on success');
+    Assert.isNull(result.errorType, 'No failure category on success');
     Assert.areEqual(8.8, result.minTemperature, 'Minimum C');
     Assert.areEqual(14.5, result.maxTemperature, 'Maximum C');
     Assert.areEqual('Temperatures will be between 8.8°C (47.8°F) and 14.5°C (58.1°F) at Coral Cloud.', result.temperatureDescription, 'Exact sentence and conversion');
