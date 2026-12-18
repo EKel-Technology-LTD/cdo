@@ -25,4 +25,9 @@
         <field>Case.Demo_ST_Probe_Note__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Case.Demo_ST_Screen_Note__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
 </PermissionSet>
