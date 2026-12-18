@@ -15,7 +15,7 @@ config:
     agent_type: "AgentforceServiceAgent"
 
 access:
-    default_agent_user: "coral_cloud_weather_user@00dau00000my3w1mab.ext"
+    default_agent_user: "coral_cloud_weather_user@target-org.invalid"
 
 start_agent Answer_Weather_Questions:
     label: "Answer Weather Questions"
