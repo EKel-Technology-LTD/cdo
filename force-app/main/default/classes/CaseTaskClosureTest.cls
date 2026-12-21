@@ -1,5 +1,5 @@
 /** Exercises Case closure through record DML, including partial saves. */
-@IsTest(testFor='Flow:Case_Check_Incomplete_Tasks')
+@IsTest
 private with sharing class CaseTaskClosureTest {
     private static final String TASK_ERROR = '結案前請先完成所有未完成的 Task。';
     private static final String EXCEPTION_PERMISSION = 'Close_Case_With_Open_Tasks';
