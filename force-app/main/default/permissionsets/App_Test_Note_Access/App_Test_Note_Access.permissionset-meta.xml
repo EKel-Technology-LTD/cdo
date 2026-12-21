@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Allows sandbox testers to read and edit App Test Note on accessible Accounts.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>App Test Note Access</label>
+</PermissionSet>
