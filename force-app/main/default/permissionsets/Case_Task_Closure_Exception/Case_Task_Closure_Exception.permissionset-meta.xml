@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Close_Case_With_Open_Tasks</name>
+    </customPermissions>
+    <description>Assign individually to approved service supervisors to bypass the incomplete Task check at Case closure. Revoke when approval ends.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Case Task Closure Exception</label>
+</PermissionSet>
